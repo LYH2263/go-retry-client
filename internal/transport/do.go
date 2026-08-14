@@ -17,7 +17,7 @@ func (d Doer) Get(url string) ([]byte, error) {
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode >= 500 {
-		return nil, fmt.Errorf("status %d: %v", resp.StatusCode, errs.ErrPermanent)
+		return nil, fmt.Errorf("status %d: %w", resp.StatusCode, errs.ErrPermanent)
 	}
 	return io.ReadAll(resp.Body)
 }
